@@ -112,7 +112,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="group relative flex flex-col rounded-2xl sm:rounded-3xl bg-neutral-900/95 hover:bg-neutral-900 border border-white/20 hover:border-white/50 transition-all duration-300 ease-out shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_1px_0_rgba(255,255,255,0.25)] hover:shadow-[0_28px_70px_0_rgba(0,0,0,0.95),inset_0_1px_2px_0_rgba(255,255,255,0.45)] hover:scale-[1.01] overflow-hidden cursor-pointer transform-gpu"
+        className="group relative flex flex-col rounded-2xl sm:rounded-3xl bg-neutral-900/75 hover:bg-neutral-900/85 backdrop-blur-xl border border-white/20 hover:border-white/50 transition-all duration-300 ease-out shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_1px_0_rgba(255,255,255,0.25)] hover:shadow-[0_28px_70px_0_rgba(0,0,0,0.95),inset_0_1px_2px_0_rgba(255,255,255,0.45)] hover:scale-[1.01] overflow-hidden cursor-pointer transform-gpu"
       >
         {/* Specular Liquid Glass Top Rim Light & Prismatic Highlights */}
         <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/70 to-transparent pointer-events-none z-30" />
