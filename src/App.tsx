@@ -14,6 +14,13 @@ import Expertise from "./components/Expertise";
 import Projects from "./components/Projects";
 import ScrollVideoExperience from "./components/ScrollVideoExperience";
 import Footer from "./components/Footer";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+// Mobile browsers resize the viewport while the address bar slides in/out during scroll;
+// without this every pinned section is re-measured mid-scroll, causing visible jumps.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -36,7 +43,8 @@ export default function App() {
       <CustomCursor />
 
       {/* Elegant, high-fidelity responsive menu and header */}
-      <Navigation isParentLoading={loading} onLogoGlideComplete={handleLogoGlideComplete} />
+      {/* Hero starts revealing as the logo begins gliding up, instead of waiting for it to finish */}
+      <Navigation isParentLoading={loading} onLogoGlideStart={handleLogoGlideComplete} />
 
       {/* High-end photographic grain noise overlay */}
       <div className="noise-overlay" />
