@@ -1,16 +1,14 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { IS_TOUCH_DEVICE } from "../utils/device";
 
 function CustomCursorComponent() {
   const cursorDotRef = useRef<HTMLDivElement>(null);
   const cursorRingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const isTouch = 
-      typeof window !== "undefined" &&
-      ("ontouchstart" in window ||
-       navigator.maxTouchPoints > 0 ||
-       (window.matchMedia && window.matchMedia("(any-pointer: coarse)").matches));
+    // Shared device check: touchscreen laptops with a mouse still get the desktop experience
+    const isTouch = IS_TOUCH_DEVICE;
 
     if (isTouch) return;
 

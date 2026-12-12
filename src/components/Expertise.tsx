@@ -390,10 +390,10 @@ function ExpertiseComponent() {
                 <div 
                   data-lenis-prevent="true"
                   data-lenis-prevent-wheel="true"
-                  className="relative w-full h-[190px] xs:h-[220px] sm:h-[280px] md:h-[360px] rounded-2xl bg-white/45 backdrop-blur-xl border border-white/80 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_10px_35px_-8px_rgba(0,0,0,0.07)] hover:border-white transition-all duration-300 overflow-hidden flex items-center justify-center p-2"
+                  className="relative w-full h-[190px] xs:h-[220px] sm:h-[280px] md:h-[360px] rounded-2xl bg-white/60 border border-white/80 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_10px_35px_-8px_rgba(0,0,0,0.07)] hover:border-white transition-all duration-300 overflow-hidden flex items-center justify-center p-2"
                 >
                   {/* Active Selection Indicator Box */}
-                  <div className="absolute inset-x-3 top-1/2 -translate-y-1/2 h-11 sm:h-14 rounded-xl bg-gradient-to-b from-white/80 via-white/55 to-white/70 backdrop-blur-md border border-white/95 shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_8px_25px_-5px_rgba(0,0,0,0.08)] pointer-events-none z-0 overflow-hidden">
+                  <div className="absolute inset-x-3 top-1/2 -translate-y-1/2 h-11 sm:h-14 rounded-xl bg-gradient-to-b from-white/80 via-white/65 to-white/80 border border-white/95 shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_8px_25px_-5px_rgba(0,0,0,0.08)] pointer-events-none z-0 overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent opacity-80" />
                   </div>
 
@@ -408,7 +408,7 @@ function ExpertiseComponent() {
                       }}
                       disabled={selectedIndex === 0}
                       aria-label="Previous skill"
-                      className="p-1.5 rounded-lg bg-white/60 hover:bg-white/90 backdrop-blur-md border border-white/80 disabled:opacity-20 text-black/80 shadow-xs transition-all cursor-pointer"
+                      className="p-1.5 rounded-lg bg-white/70 hover:bg-white/90 border border-white/80 disabled:opacity-20 text-black/80 shadow-xs transition-all cursor-pointer"
                     >
                       <ChevronUp size={14} />
                     </button>
@@ -421,7 +421,7 @@ function ExpertiseComponent() {
                       }}
                       disabled={selectedIndex === SKILLS.length - 1}
                       aria-label="Next skill"
-                      className="p-1.5 rounded-lg bg-white/60 hover:bg-white/90 backdrop-blur-md border border-white/80 disabled:opacity-20 text-black/80 shadow-xs transition-all cursor-pointer"
+                      className="p-1.5 rounded-lg bg-white/70 hover:bg-white/90 border border-white/80 disabled:opacity-20 text-black/80 shadow-xs transition-all cursor-pointer"
                     >
                       <ChevronDown size={14} />
                     </button>
@@ -454,7 +454,7 @@ function ExpertiseComponent() {
               </div>
 
               {/* Right Column: Dynamic Details */}
-              <div className="md:col-span-7 w-full h-auto min-h-[260px] sm:min-h-[300px] md:min-h-[360px] flex flex-col justify-between bg-white/45 backdrop-blur-xl rounded-2xl p-4 sm:p-6 md:p-7 border border-white/80 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_10px_35px_-8px_rgba(0,0,0,0.07)]">
+              <div className="md:col-span-7 w-full h-auto min-h-[260px] sm:min-h-[300px] md:min-h-[360px] flex flex-col justify-between bg-white/60 rounded-2xl p-4 sm:p-6 md:p-7 border border-white/80 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_10px_35px_-8px_rgba(0,0,0,0.07)]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={selectedSkill.id}

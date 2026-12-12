@@ -357,10 +357,34 @@ export default function ZeroGravityTools({ className = "" }: ZeroGravityToolsPro
       animFrameRef.current = requestAnimationFrame(updatePhysics);
     };
 
-    animFrameRef.current = requestAnimationFrame(updatePhysics);
+    // Only simulate while the sandbox is on (or near) screen — previously this ran every frame
+    // from page load, competing with the loader and hero animations on every device.
+    let running = false;
+    const start = () => {
+      if (running) return;
+      running = true;
+      lastTime = performance.now();
+      animFrameRef.current = requestAnimationFrame(updatePhysics);
+    };
+    const stop = () => {
+      running = false;
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    };
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => (entries[0]?.isIntersecting ? start() : stop()),
+        { rootMargin: "200px" }
+      );
+      io.observe(container);
+    } else {
+      start();
+    }
 
     return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      stop();
+      io?.disconnect();
       resizeObserver.disconnect();
     };
   }, [initBodies]);
@@ -554,7 +578,7 @@ export default function ZeroGravityTools({ className = "" }: ZeroGravityToolsPro
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerLeave}
-        className="relative w-full h-[390px] xs:h-[410px] sm:h-[420px] md:h-[450px] rounded-2xl bg-white/40 backdrop-blur-xl border border-white/80 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_10px_35px_-8px_rgba(0,0,0,0.07)] overflow-hidden touch-none select-none"
+        className="relative w-full h-[390px] xs:h-[410px] sm:h-[420px] md:h-[450px] rounded-2xl bg-white/55 border border-white/80 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_10px_35px_-8px_rgba(0,0,0,0.07)] overflow-hidden touch-none select-none"
       >
         {/* Subtle Ambient Cosmic Grid & Zero-G Field Watermark */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
@@ -590,7 +614,7 @@ export default function ZeroGravityTools({ className = "" }: ZeroGravityToolsPro
                 transformOrigin: "center center",
                 zIndex: isCategoryMatch ? 10 : 5,
               }}
-              className={`group flex items-center gap-1.5 xs:gap-2 sm:gap-2.5 px-2.5 py-1.5 xs:px-3 xs:py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-white/85 hover:bg-white backdrop-blur-md border border-white/95 shadow-[0_4px_14px_-3px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,1)] sm:shadow-[0_8px_20px_-4px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,1)] hover:shadow-[0_12px_28px_-4px_rgba(0,0,0,0.2),inset_0_1.5px_2px_rgba(255,255,255,1)] transition-colors duration-150 cursor-grab active:cursor-grabbing hover:scale-105 select-none`}
+              className={`group flex items-center gap-1.5 xs:gap-2 sm:gap-2.5 px-2.5 py-1.5 xs:px-3 xs:py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-white/90 hover:bg-white border border-white/95 shadow-[0_4px_14px_-3px_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,1)] sm:shadow-[0_8px_20px_-4px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,1)] hover:shadow-[0_12px_28px_-4px_rgba(0,0,0,0.2),inset_0_1.5px_2px_rgba(255,255,255,1)] transition-colors duration-150 cursor-grab active:cursor-grabbing hover:scale-105 select-none`}
             >
               {/* Tool Icon Circle */}
               <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 rounded-full bg-black/[0.05] group-hover:bg-black/[0.09] flex items-center justify-center shrink-0 transition-colors p-0.5 sm:p-1">

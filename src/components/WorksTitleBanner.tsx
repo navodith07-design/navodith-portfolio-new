@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import worksImg from "../WORKS.png";
-import selectedProjectsImg from "../Selected projects.png";
+import worksImg from "../works-title.webp";
+import { IS_TOUCH_DEVICE } from "../utils/device";
+import selectedProjectsImg from "../selected-projects.webp";
 
 interface WorksTitleBannerProps {
   className?: string;
@@ -43,7 +44,7 @@ export default function WorksTitleBanner({ className = "", onEnterCallback }: Wo
         opacity: 0,
         scale: 1.15,
         y: 35,
-        filter: "blur(10px)",
+        filter: IS_TOUCH_DEVICE ? "none" : "blur(8px)", // big-image blur is too heavy for phones
         transformOrigin: "center center",
       });
 
@@ -64,7 +65,7 @@ export default function WorksTitleBanner({ className = "", onEnterCallback }: Wo
         opacity: 1,
         scale: 1,
         y: 0,
-        filter: "blur(0px)",
+        filter: IS_TOUCH_DEVICE ? "none" : "blur(0px)",
         duration: 1.1,
         ease: "power3.out",
       })

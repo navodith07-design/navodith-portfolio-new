@@ -18,7 +18,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   useEffect(() => {
     let current = 0;
     let isAssetsLoaded = false;
-    const minLoadTime = 1200; // minimum duration for aesthetic brand intro
+    const minLoadTime = 700; // short brand beat — real loading now only waits for the hero image
     const startTime = Date.now();
 
     // Start preloading all video & image assets
@@ -71,12 +71,12 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           tl.to(textRef.current, {
             opacity: 0,
             y: -40,
-            duration: 0.35,
+            duration: 0.3,
             ease: "power3.in",
           })
           .to(containerRef.current, {
             yPercent: -100,
-            duration: 0.65,
+            duration: 0.55,
             ease: "power4.inOut",
           }, "-=0.1");
         });
@@ -109,7 +109,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           />
         </div>
         <span className="text-[8px] tracking-[0.4em] text-white/40 mt-2 uppercase">
-          PRE-BUFFERING ASSETS & SCROLL EXPERIENCE
+          LOADING EXPERIENCE
         </span>
       </div>
 

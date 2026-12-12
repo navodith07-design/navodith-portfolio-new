@@ -1,5 +1,5 @@
 import React from "react";
-import projectBg from "../project-bg.png";
+import projectBg from "../project-bg.webp";
 
 interface WorksBackgroundProps {
   className?: string;

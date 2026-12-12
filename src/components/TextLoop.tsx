@@ -216,10 +216,27 @@ const TextLoop: React.FC<TextLoopProps> = ({
         }
       }
 
-      animFrameId = requestAnimationFrame(tick);
+      if (isVisible) animFrameId = requestAnimationFrame(tick);
     };
 
+    // Stop the per-frame loop while the footer text is off screen
+    let isVisible = true;
     animFrameId = requestAnimationFrame(tick);
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined' && rootRef.current) {
+      io = new IntersectionObserver((entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        if (visible && !isVisible) {
+          isVisible = true;
+          lastTime = performance.now();
+          animFrameId = requestAnimationFrame(tick);
+        } else if (!visible && isVisible) {
+          isVisible = false;
+          cancelAnimationFrame(animFrameId);
+        }
+      }, { rootMargin: '200px' });
+      io.observe(rootRef.current);
+    }
 
     const root = rootRef.current;
     const pause = () => {
@@ -243,6 +260,7 @@ const TextLoop: React.FC<TextLoopProps> = ({
 
     return () => {
       cancelAnimationFrame(animFrameId);
+      io?.disconnect();
       if (pauseOnHover && root) {
         root.removeEventListener('pointerenter', pause);
         root.removeEventListener('pointerleave', resume);

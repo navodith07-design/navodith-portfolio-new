@@ -101,17 +101,17 @@ export default function Navigation({ isParentLoading = true, onLogoGlideStart, o
         // 1. Smoothly fade in the centered, enlarged logo
         tl.to(logo, {
           opacity: 1,
-          duration: 0.9,
+          duration: 0.6,
           ease: "power2.out",
         })
         // 2. Short dramatic holding pause
-        .to({}, { duration: 0.5 })
+        .to({}, { duration: 0.25 })
         // 3. Majestically glide up and scale down back into the natural header position
         .to(logo, {
           x: 0,
           y: 0,
           scale: 1,
-          duration: 1.3,
+          duration: 1.0,
           ease: "power4.inOut",
           onStart: () => {
             if (onLogoGlideStart) {
@@ -226,7 +226,7 @@ export default function Navigation({ isParentLoading = true, onLogoGlideStart, o
       {/* ========================================================== */}
       {/* HEADER BAR: Sleek, Floating Minimalist Navigation */}
       {/* ========================================================== */}
-      <header className="fixed top-0 left-0 w-full z-[9800] px-6 sm:px-8 md:px-12 py-6 sm:py-8 flex justify-between items-center bg-gradient-to-b from-[#0a0a0a]/85 to-transparent backdrop-blur-[2px] transition-all duration-300">
+      <header className="fixed top-0 left-0 w-full z-[9800] px-6 sm:px-8 md:px-12 py-6 sm:py-8 flex justify-between items-center bg-gradient-to-b from-[#0a0a0a]/85 to-transparent transition-all duration-300">
         {/* Left Side: Logo */}
         <a 
           ref={logoRef}

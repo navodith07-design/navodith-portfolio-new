@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, Cpu, MoveRight } from "lucide-react";
 import navoImg from "../navo.webp";
+import { IS_TOUCH_DEVICE } from "../utils/device";
 import { playMarqueeTone, playLiquidSplash, playHoverTick, playClickPop } from "../utils/sound";
 
 // Helper function to draw image with object-fit: cover on canvas
@@ -272,8 +273,12 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
       }
     };
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    // Desktop gets the mouse trail, mobile gets the finger trail — never both.
+    if (IS_TOUCH_DEVICE) {
+      window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    } else {
+      window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    }
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
@@ -360,7 +365,7 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
         opacity: 1,
         scale: 1,
         y: 0,
-        duration: 2.2,
+        duration: 1.6,
         ease: "power3.out",
       }, 0.1); 
 
@@ -369,7 +374,7 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
         scale: 1,
         y: 0,
         rotateX: 0,
-        duration: 2.6,
+        duration: 1.8,
         ease: "power4.out",
         onComplete: () => {
           if (showreelCardRef.current) {
@@ -474,6 +479,8 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
   // Shake gesture detection & Gyroscope tilt for mobile devices
   useEffect(() => {
     if (typeof window === "undefined") return;
+    // Shake-to-reveal and gyroscope tilt are mobile-only effects: skip all sensor work on desktop.
+    if (!IS_TOUCH_DEVICE) return;
 
     let lastX = 0, lastY = 0, lastZ = 0;
     let isInitialized = false;
@@ -748,8 +755,11 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
         });
       };
 
-      cardElement.addEventListener("mousemove", handleMouseMove, { passive: true });
-      cardElement.addEventListener("mouseleave", handleMouseLeave, { passive: true });
+      // Mouse tilt + liquid trail: desktop only
+      if (!IS_TOUCH_DEVICE) {
+        cardElement.addEventListener("mousemove", handleMouseMove, { passive: true });
+        cardElement.addEventListener("mouseleave", handleMouseLeave, { passive: true });
+      }
 
       const handleTouchStart = (e: TouchEvent) => {
         if (!e.touches[0]) return;
@@ -813,9 +823,12 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
         });
       };
 
-      cardElement.addEventListener("touchstart", handleTouchStart, { passive: true });
-      cardElement.addEventListener("touchmove", handleTouchMove, { passive: true });
-      cardElement.addEventListener("touchend", handleTouchEnd, { passive: true });
+      // Tap-burst + finger tilt: mobile only
+      if (IS_TOUCH_DEVICE) {
+        cardElement.addEventListener("touchstart", handleTouchStart, { passive: true });
+        cardElement.addEventListener("touchmove", handleTouchMove, { passive: true });
+        cardElement.addEventListener("touchend", handleTouchEnd, { passive: true });
+      }
 
       // Pause infinite marquee tweens when hero section is not visible
       let observer: IntersectionObserver | null = null;
@@ -959,6 +972,8 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
               ref={imageRef}
               src={navoImg}
               alt="Navodith"
+              fetchPriority="high"
+              decoding="async"
               className={`w-full h-full object-cover object-center transition-all duration-[1000ms] ease-out group-hover:scale-105 ${
                 isColorRevealed
                   ? "grayscale-0 contrast-100 brightness-100 opacity-100"
@@ -973,7 +988,8 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
             />
           </div>
 
-          {/* Discreet indicator taking zero layout space - Mobile view only & vertical */}
+          {/* Discreet indicator taking zero layout space - touch devices only & vertical */}
+          {IS_TOUCH_DEVICE && (
           <div 
             onClick={(e) => {
               e.stopPropagation();
@@ -984,6 +1000,7 @@ function HeroComponent({ isParentLoading = true, revealHero = false }: HeroProps
           >
             <span>{isColorRevealed ? "COLOR REVEALED" : "SHAKE OR TAP TO REVEAL"}</span>
           </div>
+          )}
         </div>
       </div>
 

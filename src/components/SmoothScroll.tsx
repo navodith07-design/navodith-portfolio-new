@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
+import { IS_TOUCH_DEVICE } from "../utils/device";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Register ScrollTrigger plugin
@@ -14,11 +15,8 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const isTouch = 
-      typeof window !== "undefined" &&
-      ("ontouchstart" in window ||
-       navigator.maxTouchPoints > 0 ||
-       (window.matchMedia && window.matchMedia("(any-pointer: coarse)").matches));
+    // Shared device check: touchscreen laptops with a mouse still get the desktop experience
+    const isTouch = IS_TOUCH_DEVICE;
 
     if (isTouch) {
       // Use native smooth scrolling on mobile/touch to prevent any scroll interception
@@ -42,14 +40,19 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     gsap.ticker.add(rafHandler);
     gsap.ticker.lagSmoothing(500, 33);
 
+    let resizeTimer: number | undefined;
     const resizeHandler = () => {
-      lenis.resize();
-      ScrollTrigger.refresh();
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        lenis.resize();
+        ScrollTrigger.refresh();
+      }, 200);
     };
     window.addEventListener("resize", resizeHandler, { passive: true });
 
     return () => {
       window.removeEventListener("resize", resizeHandler);
+      window.clearTimeout(resizeTimer);
       gsap.ticker.remove(rafHandler);
       lenis.destroy();
     };

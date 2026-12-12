@@ -4,20 +4,21 @@ import {
   ArrowUpRight
 } from "lucide-react";
 import { Project } from "../types";
+import { IS_DESKTOP_POINTER } from "../utils/device";
 import { 
   playKineticWhoosh, 
   playAirDisplacement, 
   playTactileLensClick 
 } from "../utils/sound";
-import projectBg from "../project-bg.png";
-import worksImg from "../WORKS.png";
-import selectedProjectsImg from "../Selected projects.png";
-import farinaCoverImg from "../Farina&fuoco-img.png";
-import farinaVideo from "../Recording 2026-08-20 161137 (1) (1).mp4";
-import lawCardImg from "../law-card-img.png";
-import lawSiteVid from "../law-site-vid.mp4";
-import salletImg from "../Sallet-img.png";
-import salletVideo from "../sallet-al-sayad-vid (1) (1).mp4";
+import projectBg from "../project-bg.webp";
+import worksImg from "../works-title.webp";
+import selectedProjectsImg from "../selected-projects.webp";
+import farinaCoverImg from "../farina-card.webp";
+import farinaVideo from "../farina-preview.mp4";
+import lawCardImg from "../law-card.webp";
+import lawSiteVid from "../law-preview.mp4";
+import salletImg from "../sallet-card.webp";
+import salletVideo from "../sallet-preview.mp4";
 
 const PROJECTS: Project[] = [
   {
@@ -63,6 +64,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
   const [isHovered, setIsHovered] = React.useState(false);
 
   const handleMouseEnter = () => {
+    if (!IS_DESKTOP_POINTER) return;
     setIsHovered(true);
     playKineticWhoosh('in', 0.22);
     if (videoRef.current) {
@@ -75,6 +77,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
   };
 
   const handleMouseLeave = () => {
+    if (!IS_DESKTOP_POINTER) return;
     setIsHovered(false);
     playKineticWhoosh('out', 0.12);
     if (videoRef.current) {
@@ -109,7 +112,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="group relative flex flex-col rounded-2xl sm:rounded-3xl bg-neutral-900/85 hover:bg-neutral-900/95 backdrop-blur-2xl border border-white/20 hover:border-white/50 transition-all duration-300 ease-out shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_1px_0_rgba(255,255,255,0.25)] hover:shadow-[0_28px_70px_0_rgba(0,0,0,0.95),inset_0_1px_2px_0_rgba(255,255,255,0.45)] hover:scale-[1.01] overflow-hidden cursor-pointer transform-gpu"
+        className="group relative flex flex-col rounded-2xl sm:rounded-3xl bg-neutral-900/95 hover:bg-neutral-900 border border-white/20 hover:border-white/50 transition-all duration-300 ease-out shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_1px_0_rgba(255,255,255,0.25)] hover:shadow-[0_28px_70px_0_rgba(0,0,0,0.95),inset_0_1px_2px_0_rgba(255,255,255,0.45)] hover:scale-[1.01] overflow-hidden cursor-pointer transform-gpu"
       >
         {/* Specular Liquid Glass Top Rim Light & Prismatic Highlights */}
         <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/70 to-transparent pointer-events-none z-30" />
@@ -127,14 +130,16 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
         <div className="relative w-[calc(100%-14px)] sm:w-[calc(100%-20px)] mx-auto mt-2 sm:mt-2.5 aspect-[16/9] max-h-[250px] sm:max-h-[290px] overflow-hidden rounded-xl sm:rounded-2xl bg-black/70 border border-white/10 shadow-inner z-10">
           
           {/* BOTTOM LAYER: Video Player (Instant Preload & Zero Latency Playback) */}
-          {project.video ? (
+          {/* Hover preview videos are a desktop-only effect: on touch devices there is no hover,
+              so the <video> is not rendered at all and its file is never downloaded. */}
+          {project.video && IS_DESKTOP_POINTER ? (
             <video
               ref={videoRef}
               src={project.video}
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
               className={`absolute inset-0 w-full h-full object-cover z-0 pointer-events-none transition-opacity duration-300 ${
                 isHovered ? "opacity-100" : "opacity-0"
               }`}
@@ -149,7 +154,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
             alt={project.title}
             loading="lazy"
             className={`absolute inset-0 w-full h-full object-cover z-10 transition-all duration-300 ease-out pointer-events-none select-none ${
-              project.video && isHovered ? "opacity-0 scale-105" : "opacity-100 scale-100"
+              project.video && IS_DESKTOP_POINTER && isHovered ? "opacity-0 scale-105" : "opacity-100 scale-100"
             }`}
             referrerPolicy="no-referrer"
           />
@@ -159,7 +164,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
 
           {/* TOP LAYER: Liquid Glass Index Badge */}
           <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-30 pointer-events-none">
-            <span className="font-mono font-bold text-[9px] sm:text-[10px] text-amber-300 bg-black/60 backdrop-blur-md border border-white/25 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)]">
+            <span className="font-mono font-bold text-[9px] sm:text-[10px] text-amber-300 bg-black/75 border border-white/25 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.2)]">
               0{idx + 1} / 0{total}
             </span>
           </div>
@@ -170,7 +175,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
               e.stopPropagation();
               playAirDisplacement(0.16);
             }}
-            className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 backdrop-blur-md border border-white/35 text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] group-hover:bg-amber-400 group-hover:text-black group-hover:rotate-45 transition-all duration-300 z-30"
+            className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/25 border border-white/35 text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] group-hover:bg-amber-400 group-hover:text-black group-hover:rotate-45 transition-all duration-300 z-30"
           >
             <ArrowUpRight size={15} />
           </div>
@@ -199,7 +204,7 @@ const CinematicProjectCard: React.FC<ProjectCardProps> = React.memo(({ project, 
                     e.stopPropagation();
                     playAirDisplacement(0.11);
                   }}
-                  className="font-mono text-[9px] sm:text-[10px] bg-white/[0.08] hover:bg-white/[0.18] backdrop-blur-md border border-white/20 hover:border-white/40 text-white/90 hover:text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.15)] transition-all duration-200"
+                  className="font-mono text-[9px] sm:text-[10px] bg-white/[0.08] hover:bg-white/[0.18] border border-white/20 hover:border-white/40 text-white/90 hover:text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.15)] transition-all duration-200"
                 >
                   {tag}
                 </span>
@@ -227,7 +232,9 @@ function ProjectsComponent() {
           {/* Layer 1: Textured Background Image */}
           <img
             src={projectBg}
-            alt="bg"
+            alt=""
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover opacity-80 select-none pointer-events-none filter brightness-95 contrast-105"
           />
 

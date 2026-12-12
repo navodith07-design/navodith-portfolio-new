@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence } from "motion/react";
-import cinematicVideo from "../Video_20260826_225908_127.mp4";
+import cinematicVideo from "../scroll-cinematic.mp4";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -87,7 +87,41 @@ export default function ScrollVideoExperience() {
       }
       rafId = requestAnimationFrame(renderLoop);
     };
-    rafId = requestAnimationFrame(renderLoop);
+
+    // Only download the full video and run the scrub loop when the section is near the viewport.
+    // Before: the loop ran every frame from page load and the whole video downloaded up front.
+    let loopRunning = false;
+    const startLoop = () => {
+      if (loopRunning) return;
+      loopRunning = true;
+      rafId = requestAnimationFrame(renderLoop);
+    };
+    const stopLoop = () => {
+      loopRunning = false;
+      cancelAnimationFrame(rafId);
+    };
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            if (video.preload !== "auto") {
+              video.preload = "auto";
+              video.load();
+            }
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { rootMargin: "150% 0px 150% 0px" }
+      );
+      io.observe(container);
+    } else {
+      video.preload = "auto";
+      startLoop();
+    }
 
     const st = ScrollTrigger.create({
       trigger: container,
@@ -130,7 +164,8 @@ export default function ScrollVideoExperience() {
     window.addEventListener("resize", handleResize);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      io?.disconnect();
       window.removeEventListener("resize", handleResize);
       video.removeEventListener("loadedmetadata", onReady);
       video.removeEventListener("canplay", onReady);
@@ -154,7 +189,7 @@ export default function ScrollVideoExperience() {
             src={cinematicVideo}
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             tabIndex={-1}
             aria-hidden="true"
             className="w-full h-full object-cover object-center transform-gpu"
